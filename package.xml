@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>virtual_robot_connection</name>
+  <version>0.2.0</version>
+  <description>Conexión WebSocket y hardware virtual</description>
+  <maintainer email="maintainer@example.com">ROS2 Virtual Lab</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>virtual_robot_interfaces</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>python3-websockets</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
