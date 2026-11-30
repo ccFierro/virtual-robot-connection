@@ -26,6 +26,8 @@ import yaml
 
 VISUAL_KEYS = {"name", "color_rgba", "chassis_shape", "chassis_diameter_m",
                "chassis_length_m", "chassis_width_m", "chassis_height_m", "lidar_xyz_m"}
+PHYSICAL_BASELINE = {"wheel_radius_m": 0.0325, "wheel_separation_m": 0.15,
+                     "encoder_ticks_per_rev": 4096}
 
 
 def ros_stamp(seconds: float) -> Time:
@@ -38,6 +40,9 @@ def visual_from_yaml(path: str) -> dict:
     config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
     if not isinstance(config, dict):
         raise ValueError("robot_config_path debe contener un mapa YAML")
+    for name, baseline in PHYSICAL_BASELINE.items():
+        if name in config and config[name] != baseline:
+            raise ValueError(f"{name} difiere del modelo físico V0.1 ({baseline})")
     return {key: config[key] for key in VISUAL_KEYS if key in config}
 
 
